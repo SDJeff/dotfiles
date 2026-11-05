@@ -159,11 +159,19 @@ eval "$(starship init zsh)"
 
 # msodbcsql18 lädt fest aus /opt/homebrew/opt/openssl (erwartet OpenSSL 3), Brew-Alias zeigt aber auf openssl@4.
 # Nach upgrade/reinstall/install den Alias wieder auf openssl@3 biegen.
+#
+_fix_openssl_link() {
+    local wanted=/opt/homebrew/opt/openssl@3
+    local link=/opt/homebrew/opt/openssl
+    [[ -d $wanted && $(readlink $link) != $wanted ]] && ln -sfn $wanted $link
+}
+_fix_openssl_link
+
 brew() {
     command brew "$@"
     local exitCode=$?
-    if [[ $1 == (upgrade|reinstall|install) ]]; then
-        ln -sfn "$(command brew --prefix openssl@3)" /opt/homebrew/opt/openssl
-    fi
+    [[ $1 == (upgrade|reinstall|install) ]] && _fix_openssl_link
     return $exitCode
 }
+
+export TYPESAFE_API_KEY="$(op read 'op://Personal/Typesafe API Key/Anmeldedaten')"
