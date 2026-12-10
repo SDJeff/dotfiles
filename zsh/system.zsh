@@ -6,6 +6,7 @@ alias hostfile="sudo ${EDITOR:-nano} /etc/hosts"
 
 # Fast open
 alias o="open ."
+alias hg='history | grep -i'
 
 # Size of folder
 alias sizefolder='du -d 1 -h'

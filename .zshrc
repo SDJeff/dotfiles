@@ -174,4 +174,24 @@ brew() {
     return $exitCode
 }
 
-export TYPESAFE_API_KEY="$(op read 'op://Personal/Typesafe API Key/Anmeldedaten')"
+#export TYPESAFE_API_KEY="$(op read 'op://Personal/Typesafe API Key/Anmeldedaten')"
+
+
+# Herd injected PHP 8.5 configuration.
+export HERD_PHP_85_INI_SCAN_DIR="/Users/sascha/Library/Application Support/Herd/config/php/85"
+
+
+# Herd injected PHP 8.4 configuration.
+export HERD_PHP_84_INI_SCAN_DIR="/Users/sascha/Library/Application Support/Herd/config/php/84"
+
+
+# Herd injected PHP 8.2 configuration.
+export HERD_PHP_82_INI_SCAN_DIR="/Users/sascha/Library/Application Support/Herd/config/php/82"
+
+
+# Herd injected PHP 8.1 configuration.
+export HERD_PHP_81_INI_SCAN_DIR="/Users/sascha/Library/Application Support/Herd/config/php/81"
+
+
+# Herd injected PHP 7.4 configuration.
+export HERD_PHP_74_INI_SCAN_DIR="/Users/sascha/Library/Application Support/Herd/config/php/74"
