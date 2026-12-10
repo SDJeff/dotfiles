@@ -1,0 +1,29 @@
+// Zed keymap — ergänzt base_keymap "JetBrains" um PhpStorm-Gewohnheiten
+// (Quelle: PhpStorm actionSummary.xml + eigene Keymap "Default copy")
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      // PhpStorm: Double-Shift = Search Everywhere (Dateien/Klassen), nicht Command Palette
+      "shift shift": "file_finder::Toggle",
+      // eigene PhpStorm-Belegung: alt-c = AI Assistant
+      "alt-c": "agent::ToggleFocus",
+      // PhpStorm: cmd-s = Save All
+      "cmd-s": "workspace::SaveAll"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      // eigene PhpStorm-Belegung (DE-Layout, cmd-/ = cmd-shift-7)
+      "ctrl-cmd--": ["editor::ToggleComments", { "advance_downwards": true }],
+      // PhpStorm macOS: Move Statement Up/Down
+      "cmd-shift-up": "editor::MoveLineUp",
+      "cmd-shift-down": "editor::MoveLineDown",
+      // PhpStorm macOS: Toggle Line Breakpoint = cmd-f8 (Zed-JetBrains nutzt ctrl-f8)
+      "cmd-f8": "editor::ToggleBreakpoint",
+      // PhpStorm: Reformat File… (cmd-alt-shift-l)
+      "cmd-alt-shift-l": "editor::Format"
+    }
+  }
+]

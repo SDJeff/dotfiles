@@ -7,26 +7,23 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-  // === Keymap ===
+  // === Window & CLI ===
+  // `zed .` opens a new window; cold-start duplicate is handled by the zsh `zed` wrapper (zsh/system.zsh)
   "cli_default_open_behavior": "new_window",
-  "outline_panel": {
-    "dock": "left",
-  },
-  "collaboration_panel": {
-    "dock": "left",
-  },
   "on_last_window_closed": "quit_app",
+
+  // === Agent ===
   "agent": {
     "dock": "right",
     "play_sound_when_agent_done": "always",
     "default_model": {
       "provider": "ollama",
-      "model": "qwen3.8:27b-mlx",
+      "model": "qwen4:latest",
       "enable_thinking": true,
     },
-    "favorite_models": [],
-    "model_parameters": [],
   },
+
+  // === Keymap ===
   "base_keymap": "JetBrains",
 
   // === Font & Typography ===
@@ -91,6 +88,12 @@
     "dock": "left",
     "tree_view": true,
   },
+  "outline_panel": {
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
 
   // === Editor Features ===
   "restore_on_startup": "empty_tab",
@@ -111,7 +114,7 @@
   "show_edit_predictions": true,
   "edit_predictions": {
     "ollama": {
-      "model": "qwen3.6:35b",
+      "model": "qwen2.5-coder:latest",
     },
     "provider": "ollama",
   },
@@ -127,15 +130,20 @@
   },
 
   // === Language & Formatting ===
+  "file_types": {
+    "Blade": ["*.blade.php"],
+  },
   "languages": {
     "PHP": {
       // Recommended: Format your code automatically whenever you save a file.
       "format_on_save": "on",
       "language_servers": [
-        "laravel-lsp",
-        "intelephense",
+        "laravel",
+        "phpantom", // PHPantom shipped by the php extension = main PHP engine
+        "!intelephense",
         "!phpactor",
         "!phptools",
+        "!phpantom_lsp", // old dev extension, obsolete
         "...",
       ],
       // LSP outlines: our route-file outline + your PHP LSP's class outline.
@@ -145,7 +153,7 @@
       "formatter": {
         "external": {
           "command": "mago",
-          "arguments": ["format", "--stdin-input"],
+          "arguments": ["format", "--stdin-input", "--stdin-filepath", "{buffer_path}"],
         },
       },
     },
@@ -153,7 +161,7 @@
     "Blade": {
       // Same rules as PHP. "!phpactor" stops the PHP-oriented Phpactor server
       // from also attaching to .blade.php files and double-reporting.
-      "language_servers": ["laravel-lsp", "!phpactor", "..."],
+      "language_servers": ["laravel", "phpantom", "!intelephense", "!phpactor", "!phpantom_lsp", "..."],
       // Our Blade outline (@extends / @section / <x-*> / <livewire:*> …).
       "document_symbols": "on",
       // Highlight custom inline @directive() macros tree-sitter can't see
@@ -167,12 +175,12 @@
       "settings": {
         "includeLanguages": {
           "php": "html",
+          "blade": "html",
         },
         "experimental": {
           "classRegex": [
             "class=\"([^\"]*)\"",
             "class='([^']*)'",
-            "class=\\\"([^\\\"]*)\\\"",
           ],
         },
       },

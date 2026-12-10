@@ -110,3 +110,16 @@ alias sshconfig="${EDITOR:-nano} ~/.ssh/config"
 
 #Python
 alias python=python3
+
+# Zed: genau ein Fenster pro Projekt.
+# Kaltstart -> leeres Startfenster wiederverwenden (-e), sonst neues Fenster (-n).
+# Eigene Flags (-n/-e/-a/...) werden unverändert durchgereicht.
+zed() {
+    if [[ "$1" == -* || $# -eq 0 ]]; then
+        command zed "$@"
+    elif pgrep -qf 'Zed.app/Contents/MacOS/zed'; then
+        command zed -n "$@"
+    else
+        command zed -e "$@"
+    fi
+}
